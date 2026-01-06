@@ -1,41 +1,48 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>Data Identitas Diri</title>
+    <meta charset="UTF-8">
+    <title>Data Buku</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
 <div class="container">
 
-    <h2 class="title">Data Identitas Diri</h2>
+    <h2 class="title">📚 Data Buku</h2>
 
-    <a href="/add" class="btn primary">Tambah Data</a>
+    <a href="/add" class="btn btn-primary">➕ Tambah Buku</a>
 
     <br><br>
 
-    <table border="1" cellpadding="10" width="100%">
-        <tr style="background:#eee">
-            <th>ID</th>
-            <th>Nama</th>
-            <th>NIM</th>
-            <th>Prodi</th>
-            <th>Fakultas</th>
-        </tr>
+    <table width="100%">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Judul</th>
+                <th>Penulis</th>
+                <th>Kategori</th>
+                <th>Penerbit</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
 
-        {% for d in data %}
-        <tr>
-            <td>{{ d[0] }}</td>
-            <td>{{ d[1] }}</td>
-            <td>{{ d[2] }}</td>
-            <td>{{ d[3] }}</td>
-            <td>{{ d[4] }}</td>
-            <td>
-                <a href="/edit/{{ d[0] }}" class="btn primary">Edit</a>
-                <a href="/delete/{{ d[0] }}" class="btn danger">Hapus</a>
-            </td>
-        </tr>
-        {% endfor %}
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.id }}</td>
+                <td>{{ book.judul }}</td>
+                <td>{{ book.penulis }}</td>
+                <td>{{ book.kategori }}</td>
+                <td>{{ book.penerbit }}</td>
+                <td>
+                    <a href="/edit/{{ book.id }}" class="btn">Edit</a>
+                    <a href="/delete/{{ book.id }}" class="btn btn-danger"
+                       onclick="return confirm('Yakin hapus data?')">Hapus</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
     </table>
 
 </div>

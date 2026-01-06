@@ -6,7 +6,7 @@
 }
 
 body {
-    background: linear-gradient(135deg, #74cbeb, #9fd0e6);
+    background: linear-gradient(135deg, #74eb9c, #e0e69f);
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -47,13 +47,13 @@ body {
     transform: scale(1.05);
 }
 
-.btn.primary {
-    background: linear-gradient(135deg, #db66eae7, #764ba2);
+.btn-primary {
+    background: linear-gradient(135deg, #df66eaca, #764ba2);
     color: white;
 }
 
-.btn.danger {
-    background: #f9ff4d;
+.btn-danger {
+    background: #ffb84d;
     color: white;
 }
 
@@ -62,3 +62,19 @@ body {
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 15px;
 }
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #f3f3f3;
+}
+

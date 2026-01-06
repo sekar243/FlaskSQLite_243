@@ -1,27 +1,29 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Tambah Identitas</title>
+    <title>Tambah Buku</title>
 </head>
 <body>
 
-<h2>Tambah Identitas Diri</h2>
+<h2>Tambah Buku</h2>
 
-<form method="post">
-    Nama:<br>
-    <input type="text" name="nama"><br><br>
+<form method="POST">
+    Judul:<br>
+    <input type="text" name="judul" required><br><br>
 
-    NIM:<br>
-    <input type="text" name="nim"><br><br>
+    Penulis:<br>
+    <input type="text" name="penulis" required><br><br>
 
-    Program Studi:<br>
-    <input type="text" name="prodi"><br><br>
+    Kategori:<br>
+    <input type="text" name="kategori" required><br><br>
 
-    Fakultas:<br>
-    <input type="text" name="fakultas"><br><br>
+    Penerbit:<br>
+    <input type="text" name="penerbit" required><br><br>
 
-    <input type="submit" value="Simpan">
+    <button type="submit">Simpan</button>
 </form>
+
+<a href="/">⬅️ Kembali</a>
 
 </body>
 </html>

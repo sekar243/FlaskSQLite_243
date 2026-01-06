@@ -1,27 +1,29 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Edit Identitas</title>
+    <title>Edit Buku</title>
 </head>
 <body>
 
-<h2>Edit Identitas Diri</h2>
+<h2>Edit Buku</h2>
 
-<form method="post">
-    Nama:<br>
-    <input type="text" name="nama" value="{{ data[1] }}"><br><br>
+<form method="POST">
+    Judul:<br>
+    <input type="text" name="judul" value="{{ book.judul }}" required><br><br>
 
-    NIM:<br>
-    <input type="text" name="nim" value="{{ data[2] }}"><br><br>
+    Penulis:<br>
+    <input type="text" name="penulis" value="{{ book.penulis }}" required><br><br>
 
-    Program Studi:<br>
-    <input type="text" name="prodi" value="{{ data[3] }}"><br><br>
+    Kategori:<br>
+    <input type="text" name="kategori" value="{{ book.kategori }}" required><br><br>
 
-    Fakultas:<br>
-    <input type="text" name="fakultas" value="{{ data[4] }}"><br><br>
+    Penerbit:<br>
+    <input type="text" name="penerbit" value="{{ book.penerbit }}" required><br><br>
 
-    <input type="submit" value="Update">
+    <button type="submit">Update</button>
 </form>
+
+<a href="/">⬅️ Kembali</a>
 
 </body>
 </html>

@@ -1,88 +1,92 @@
-from flask import Flask, render_template, request, redirect
 import sqlite3
+from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
+DB_NAME = "books.db"
 
-def get_db():
-    return sqlite3.connect("identitas.db")
+def connectdb():
+    conn = sqlite3.connect(DB_NAME)
+    conn.row_factory = sqlite3.Row
+    return conn
 
 def init_db():
-    con = get_db()
-    cur = con.cursor()
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS identitas (
+    conn = connectdb()
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS books (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            nama TEXT,
-            nim TEXT,
-            prodi TEXT,
-            fakultas TEXT
+            judul TEXT NOT NULL,
+            penulis TEXT NOT NULL,
+            kategori TEXT NOT NULL,
+            penerbit TEXT NOT NULL
         )
     """)
-    con.commit()
-    con.close()
-
-init_db()
+    conn.commit()
+    conn.close()
 
 @app.route("/")
 def index():
-    con = get_db()
-    cur = con.cursor()
-    cur.execute("SELECT * FROM identitas")
-    data = cur.fetchall()
-    con.close()
-    return render_template("index.html", data=data)
+    conn = connectdb()
+    books = conn.execute("SELECT * FROM books").fetchall()
+    conn.close()
+    return render_template("index.html", books=books)
 
 @app.route("/add", methods=["GET", "POST"])
 def add():
     if request.method == "POST":
-        nama = request.form["nama"]
-        nim = request.form["nim"]
-        prodi = request.form["prodi"]
-        fakultas = request.form["fakultas"]
+        judul = request.form["judul"]
+        penulis = request.form["penulis"]
+        kategori = request.form["kategori"]
+        penerbit = request.form["penerbit"]
 
-        con = get_db()
-        cur = con.cursor()
-        cur.execute(
-            "INSERT INTO identitas (nama, nim, prodi, fakultas) VALUES (?,?,?,?)",
-            (nama, nim, prodi, fakultas)
-        )
-        con.commit()
-        con.close()
-        return redirect("/")
+        conn = connectdb()
+        conn.execute("""
+            INSERT INTO books (judul, penulis, kategori, penerbit)
+            VALUES (?, ?, ?, ?)
+        """, (judul, penulis, kategori, penerbit))
+        conn.commit()
+        conn.close()
+
+        return redirect(url_for("index"))
+
     return render_template("add.html")
 
 @app.route("/edit/<int:id>", methods=["GET", "POST"])
 def edit(id):
-    con = get_db()
-    cur = con.cursor()
+    conn = connectdb()
+    book = conn.execute(
+        "SELECT * FROM books WHERE id = ?", (id,)
+    ).fetchone()
+
+    if not book:
+        return "Data tidak ditemukan", 404
 
     if request.method == "POST":
-        nama = request.form["nama"]
-        nim = request.form["nim"]
-        prodi = request.form["prodi"]
-        fakultas = request.form["fakultas"]
+        judul = request.form["judul"]
+        penulis = request.form["penulis"]
+        kategori = request.form["kategori"]
+        penerbit = request.form["penerbit"]
 
-        cur.execute(
-            "UPDATE identitas SET nama=?, nim=?, prodi=?, fakultas=? WHERE id=?",
-            (nama, nim, prodi, fakultas, id)
-        )
-        con.commit()
-        con.close()
-        return redirect("/")
+        conn.execute("""
+            UPDATE books
+            SET judul = ?, penulis = ?, kategori = ?, penerbit = ?
+            WHERE id = ?
+        """, (judul, penulis, kategori, penerbit, id))
 
-    cur.execute("SELECT * FROM identitas WHERE id=?", (id,))
-    data = cur.fetchone()
-    con.close()
-    return render_template("edit.html", data=data)
+        conn.commit()
+        conn.close()
+        return redirect(url_for("index"))
+
+    conn.close()
+    return render_template("edit.html", book=book)
 
 @app.route("/delete/<int:id>")
 def delete(id):
-    con = get_db()
-    cur = con.cursor()
-    cur.execute("DELETE FROM identitas WHERE id=?", (id,))
-    con.commit()
-    con.close()
-    return redirect("/")
+    conn = connectdb()
+    conn.execute("DELETE FROM books WHERE id = ?", (id,))
+    conn.commit()
+    conn.close()
+    return redirect(url_for("index"))
 
 if __name__ == "__main__":
+    init_db()
     app.run(host="0.0.0.0", port=1912, debug=True)
